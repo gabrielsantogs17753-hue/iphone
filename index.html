@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>iPhone da Carmen 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@200;300;400;600;700&family=Dancing+Script:wght@500;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient effects -->
+<div class="ambient">
+  <span></span><span></span><span></span>
+</div>
+<div class="heart-bg" id="heartBg"></div>
+
+<div class="phone-wrap">
+  <div class="iphone">
+
+    <!-- Physical buttons -->
+    <div class="btn-silent"></div>
+    <div class="btn-vol-up"></div>
+    <div class="btn-vol-dn"></div>
+    <div class="btn-sleep"></div>
+
+    <div class="screen-glass">
+
+      <!-- Dynamic Island -->
+      <div class="dynamic-island" onclick="diIsland()">
+        <div class="di-camera"></div>
+        <div class="di-pill"></div>
+        <div class="di-camera"></div>
+      </div>
+
+      <!-- ========== LOCK SCREEN ========== -->
+      <div class="page active" id="lockScreen">
+        <div class="lock-wallpaper"></div>
+
+        <div class="lock-clock">
+          <div class="lock-time" id="lockTime">--:--</div>
+          <div class="lock-date" id="lockDate">Carregando...</div>
+          <div class="lock-tagline">💕 Carmen Vitória, este celular é seu 💕</div>
+        </div>
+
+        <div class="lock-notifs">
+          <div class="lock-notif">
+            <div class="notif-app-icon" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💌</div>
+            <div class="notif-content">
+              <div class="notif-app-name">Amor ❤️</div>
+              <div class="notif-title">Nova mensagem de Dembinski</div>
+              <div class="notif-body">"Você é a melhor coisa que já me aconteceu..."</div>
+            </div>
+            <div class="notif-time">agora</div>
+          </div>
+          <div class="lock-notif">
+            <div class="notif-app-icon" style="background:linear-gradient(135deg,#30d158,#25a244)">💬</div>
+            <div class="notif-content">
+              <div class="notif-app-name">Mensagens</div>
+              <div class="notif-title">Dembinski ❤️ · 3 novas</div>
+              <div class="notif-body">Sinto sua falta a cada segundo que passa 🥺</div>
+            </div>
+            <div class="notif-time">2 min</div>
+          </div>
+          <div class="lock-notif">
+            <div class="notif-app-icon" style="background:linear-gradient(135deg,#fc3c44,#ff375f)">🎵</div>
+            <div class="notif-content">
+              <div class="notif-app-name">Música</div>
+              <div class="notif-title">Tocando agora: "Só pra você"</div>
+              <div class="notif-body">Uma playlist feita com todo amor ❤️</div>
+            </div>
+            <div class="notif-time">5 min</div>
+          </div>
+        </div>
+
+        <div class="lock-bottom">
+          <div class="lock-bottom-btn">🔦</div>
+          <div class="lock-bottom-btn">📷</div>
+        </div>
+        <div class="lock-swipe" onclick="unlockPhone()">
+          <span class="lock-arrow">↑</span> Deslize para abrir
+        </div>
+
+        <div class="status-bar dark">
+          <span class="st-time" id="lockStatusTime">--:--</span>
+          <div class="st-icons">
+            <div class="signal">
+              <span style="height:4px"></span>
+              <span style="height:6px"></span>
+              <span style="height:9px"></span>
+              <span style="height:12px"></span>
+            </div>
+            <span style="font-size:.7rem">WiFi</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== HOME SCREEN ========== -->
+      <div class="page" id="homeScreen">
+        <div class="home-wallpaper"></div>
+        <div class="status-bar dark">
+          <span class="st-time" id="homeStatusTime">--:--</span>
+          <div class="st-icons">
+            <div class="signal">
+              <span style="height:4px"></span><span style="height:6px"></span>
+              <span style="height:9px"></span><span style="height:12px"></span>
+            </div>
+            <span style="font-size:.7rem">WiFi</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Clock widget -->
+        <div class="home-clock-widget">
+          <div class="hw-left">
+            <div class="hw-location">📍 Meu coração</div>
+            <div class="hw-time-big" id="homeTimeBig">--:--</div>
+          </div>
+          <div class="hw-right">
+            <div class="hw-together">Juntos há</div>
+            <div class="hw-counter" id="homeCounterMini">calculando...</div>
+          </div>
+        </div>
+
+        <div class="together-mini">
+          <span class="tm-label">💕 Carmen & Dembinski</span>
+          <span class="tm-count" id="tmCount">desde 18/11/2025</span>
+        </div>
+
+        <!-- App grid -->
+        <div class="app-grid">
+          <div class="app-icon-wrap" onclick="openApp('loveApp')">
+            <div class="app-icon icon-love">❤️
+              <div class="badge">!</div>
+            </div>
+            <span class="app-label">Amor</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('messagesApp')">
+            <div class="app-icon icon-msg">💬
+              <div class="badge">3</div>
+            </div>
+            <span class="app-label">Mensagens</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('phoneApp')">
+            <div class="app-icon icon-phone">📞</div>
+            <span class="app-label">Telefone</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('musicApp')">
+            <div class="app-icon icon-music">🎵</div>
+            <span class="app-label">Música</span>
+          </div>
+
+          <div class="app-icon-wrap" onclick="openApp('photosApp')">
+            <div class="app-icon icon-photos">🖼️</div>
+            <span class="app-label">Fotos</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('cameraApp')">
+            <div class="app-icon icon-camera">📷</div>
+            <span class="app-label">Câmera</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('mapsApp')">
+            <div class="app-icon icon-maps">🗺️</div>
+            <span class="app-label">Mapas</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('weatherApp')">
+            <div class="app-icon icon-weather">🌤️</div>
+            <span class="app-label">Tempo</span>
+          </div>
+
+          <div class="app-icon-wrap" onclick="openApp('calendarApp')">
+            <div class="app-icon icon-cal">📅
+              <div class="badge" id="calBadge">18</div>
+            </div>
+            <span class="app-label">Agenda</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('notesApp')">
+            <div class="app-icon icon-notes">📝</div>
+            <span class="app-label">Notas</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('healthApp')">
+            <div class="app-icon icon-health">💗</div>
+            <span class="app-label">Saúde</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('facetimeApp')">
+            <div class="app-icon icon-facetime">📹</div>
+            <span class="app-label">FaceTime</span>
+          </div>
+        </div>
+
+        <!-- Dock -->
+        <div class="dock">
+          <div class="app-icon-wrap" onclick="openApp('loveApp')">
+            <div class="app-icon icon-love" style="width:62px;height:62px;border-radius:17px">❤️</div>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('messagesApp')">
+            <div class="app-icon icon-msg" style="width:62px;height:62px;border-radius:17px">💬</div>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('phoneApp')">
+            <div class="app-icon icon-phone" style="width:62px;height:62px;border-radius:17px">📞</div>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('musicApp')">
+            <div class="app-icon icon-music" style="width:62px;height:62px;border-radius:17px">🎵</div>
+          </div>
+        </div>
+
+        <div class="home-indicator" onclick="goLock()"></div>
+      </div>
+
+      <!-- ========== LOVE APP ========== -->
+      <div class="app-page bg-love" id="loveApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime1">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:var(--pink)"></div></div></div>
+        </div>
+        <div style="padding-top:59px;overflow-y:auto;scrollbar-width:none;flex:1" class="app-scroll">
+          <div class="love-hero">
+            <div class="love-heart-big">💝</div>
+            <div class="love-name">Carmen Vitória<br>Freitas Borges</div>
+            <div class="love-since">💕 Juntos desde 18 de novembro de 2025</div>
+          </div>
+
+          <div class="love-counter-grid">
+            <div class="love-unit">
+              <div class="love-unit-val" id="lDays">0</div>
+              <div class="love-unit-lbl">Dias</div>
+            </div>
+            <div class="love-unit">
+              <div class="love-unit-val" id="lHours">0</div>
+              <div class="love-unit-lbl">Horas</div>
+            </div>
+            <div class="love-unit">
+              <div class="love-unit-val" id="lMins">0</div>
+              <div class="love-unit-lbl">Min</div>
+            </div>
+            <div class="love-unit">
+              <div class="love-unit-val" id="lSecs">0</div>
+              <div class="love-unit-lbl">Seg</div>
+            </div>
+          </div>
+
+          <div class="love-messages-scroll">
+            <div class="love-msg-card" onclick="showAlert('🌹','Você é meu lar','Antes de você, eu só existia. Com você, eu vivo. Você transformou tudo — até o silêncio ficou mais bonito quando é com você.')">
+              <span class="lmc-icon">🌹</span>
+              <div class="lmc-text">"Você é a razão dos meus bons dias e o conforto dos ruins."</div>
+            </div>
+            <div class="love-msg-card" onclick="showAlert('✨','A coisa mais linda','Sabe o que é mais bonito no mundo? Não é uma paisagem, não é uma foto. É você sorrindo. Esse é o meu visual favorito do universo.')">
+              <span class="lmc-icon">✨</span>
+              <div class="lmc-text">"Cada detalhe de você foi feito para me conquistar."</div>
+            </div>
+            <div class="love-msg-card" onclick="showAlert('💫','Sobre nós','A gente não se encaixou por acaso. Acho que a vida foi juntando os pedaços certos no momento certo — e quando te vi, tudo fez sentido.')">
+              <span class="lmc-icon">💫</span>
+              <div class="lmc-text">"Se eu pudesse recomeçar, escolheria você em todas as vidas."</div>
+            </div>
+            <div class="love-msg-card" onclick="showAlert('💋','Só para você saber','Te amo de um jeito que não cabe em mensagem, não cabe em site, não cabe em palavras. Mas vivo tentando te mostrar de todas as formas possíveis. ❤️')">
+              <span class="lmc-icon">💋</span>
+              <div class="lmc-text">"Ser seu namorado é o papel que mais gosto de desempenhar."</div>
+            </div>
+            <div class="love-msg-card" onclick="showAlert('🌙','Toda noite','Toda noite que eu fecho os olhos, a última coisa que passa na cabeça é você. E isso me faz sorrir no escuro, sozinho, como um idiota apaixonado. 🌙')">
+              <span class="lmc-icon">🌙</span>
+              <div class="lmc-text">"Você é o último pensamento da noite e o primeiro da manhã."</div>
+            </div>
+          </div>
+
+          <div style="text-align:center;padding:24px;color:rgba(255,107,157,.4);font-family:'Dancing Script',cursive;font-size:1rem">
+            Feito com todo amor do mundo 🌹<br>
+            <span style="font-size:.8rem;font-family:'SF Pro Display',sans-serif">— Dembinski</span>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('loveApp')"></div>
+      </div>
+
+      <!-- ========== MESSAGES APP ========== -->
+      <div class="app-page bg-messages" id="messagesApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime2">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div style="padding:60px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <span style="color:rgba(255,255,255,.4);font-size:.9rem">Editar</span>
+            <span style="color:white;font-size:1.1rem;font-weight:700">Mensagens</span>
+            <span style="color:var(--ios-blue);font-size:1.2rem">✏️</span>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:9px 14px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.4);font-size:.88rem">
+            <span>🔍</span><span>Buscar</span>
+          </div>
+        </div>
+        <div class="msg-list app-scroll" style="padding-top:8px">
+          <div class="msg-row" onclick="openChat('Dembinski ❤️','💕','linear-gradient(135deg,#ff375f,#c2185b)')">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💕
+              <div class="msg-online"></div>
+            </div>
+            <div class="msg-info">
+              <div class="msg-name">Dembinski ❤️</div>
+              <div class="msg-preview">Você é a melhor coisa que já me aconteceu... 💕</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">agora</div>
+              <div class="msg-count">3</div>
+            </div>
+          </div>
+          <div class="msg-row" onclick="showAlert('🌹','Boa noite, amor','Que você durma bem, sonhe com coisas bonitas — de preferência comigo 😏. Cuida de você? Te amo. 🌙')">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#ff9f0a,#ff6b00)">🌙</div>
+            <div class="msg-info">
+              <div class="msg-name">Boa Noite Meu Amor 🌙</div>
+              <div class="msg-preview">Sonha comigo hoje? 😘</div>
+            </div>
+            <div class="msg-meta"><div class="msg-time">23h</div></div>
+          </div>
+          <div class="msg-row" onclick="showAlert('💌','Carta de amor','Carmen, se você um dia duvidar do quanto é especial — leia esta mensagem. Você é extraordinária, única e completamente irresistível. E eu tenho a sorte de te chamar de minha. 💕')">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#bf5af2,#7a2fcf)">💌</div>
+            <div class="msg-info">
+              <div class="msg-name">Carta de Amor 💌</div>
+              <div class="msg-preview">Você é extraordinária...</div>
+            </div>
+            <div class="msg-meta"><div class="msg-time">ontem</div></div>
+          </div>
+          <div class="msg-row" onclick="showAlert('🔥','Só pra você','Existe algo ousado que quero te dizer: você me deixa tão louco que nem precisa fazer nada. Só existir já é o suficiente para me conquistar completamente. 🔥💕')">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#ff375f,#8b0000)">🔥</div>
+            <div class="msg-info">
+              <div class="msg-name">Segredo Nosso 🔥</div>
+              <div class="msg-preview">Só pra você saber...</div>
+            </div>
+            <div class="msg-meta"><div class="msg-time">ter</div></div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('messagesApp')"></div>
+      </div>
+
+      <!-- ========== CHAT VIEW ========== -->
+      <div id="chatView">
+        <div class="chat-header">
+          <button class="chat-back" onclick="closeChat()">‹</button>
+          <div class="chat-contact">
+            <div class="chat-avatar" id="chatAvatarEl" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💕</div>
+            <div class="chat-name" id="chatNameEl">Dembinski ❤️</div>
+            <div class="chat-status">online agora</div>
+          </div>
+          <div class="chat-actions">
+            <button class="chat-action-btn" onclick="showAlert('📹','Chamada de vídeo','Imagina ver seu rosto sorrindo agora? Seria o melhor momento do meu dia. 📹💕')">📹</button>
+            <button class="chat-action-btn" onclick="showAlert('📞','Ligação','Sua voz é minha música favorita. 💕')">📞</button>
+          </div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="chat-date-divider">18 de Novembro de 2025 · O dia que começou tudo 💕</div>
+
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in">Oi, você é incrível, sabia? 🥺</div>
+            <div class="bubble-time">10:23</div>
+          </div>
+          <div style="align-self:flex-end">
+            <div class="bubble bubble-out">Você me fez sorrir à toa hoje... 😊</div>
+            <div class="bubble-time">10:24</div>
+          </div>
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in">Cada mensagem sua é um presente, Carmen 💕</div>
+            <div class="bubble-time">10:25</div>
+          </div>
+          <div style="align-self:flex-end">
+            <div class="bubble bubble-out">Para de ser tão lindo 😭❤️</div>
+            <div class="bubble-time">10:26</div>
+          </div>
+
+          <div class="chat-date-divider">Hoje</div>
+
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in special">
+              💌 Criei algo só pra você. Um celular inteiro, cheio de amor. Explore cada app — tem mensagem minha em todos. 🌹
+            </div>
+            <div class="bubble-time">agora</div>
+          </div>
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in">
+              E aqui: <span class="link" onclick="openWA()">wa.me/5593991743705</span><br>
+              <small style="color:rgba(255,255,255,.4);font-size:.75rem">Clica se me ama 💕</small>
+            </div>
+            <div class="bubble-time">agora</div>
+          </div>
+          <div style="align-self:flex-end">
+            <div class="bubble bubble-out">Você é demais 😭❤️❤️</div>
+            <div class="bubble-time">agora</div>
+          </div>
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in">Sinto sua falta a cada segundo 🥺</div>
+            <div class="bubble-time">agora</div>
+          </div>
+          <div style="align-self:flex-start">
+            <div class="bubble bubble-in">Te amo, Carmen Vitória ❤️</div>
+            <div class="bubble-time">agora</div>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <button class="chat-action-btn" style="flex-shrink:0" onclick="showAlert('➕','Attachments','Queria mandar meu coração por aqui mas acho que não cabe. 💕')">➕</button>
+          <input class="chat-input" placeholder="iMessage" readonly onclick="showAlert('💬','Responder','Vai lá, manda uma mensagem pra ele de verdade! 93991743705 💕')">
+          <button class="chat-send" onclick="showAlert('❤️','Enviado!','Seu amor chegou até ele. 💕')">↑</button>
+        </div>
+        <div class="home-indicator" onclick="closeChat()"></div>
+      </div>
+
+      <!-- ========== PHONE APP ========== -->
+      <div class="app-page bg-phone" id="phoneApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime3">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div style="overflow-y:auto;scrollbar-width:none;flex:1">
+          <div style="display:flex;gap:0;padding:60px 0 0">
+            <!-- Tabs -->
+            <div style="display:flex;gap:0;justify-content:space-around;width:100%;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.1)">
+              <div style="padding:8px 16px;color:var(--ios-blue);font-size:.82rem;border-bottom:2px solid var(--ios-blue)">Recentes</div>
+              <div style="padding:8px 16px;color:rgba(255,255,255,.4);font-size:.82rem" onclick="showAlert('⭐','Favoritos','Você é o único contato no favorito. 💕')">Favoritos</div>
+              <div style="padding:8px 16px;color:rgba(255,255,255,.4);font-size:.82rem" onclick="showAlert('👤','Contatos','Dembinski ❤️ — amor eterno | 93991743705')">Contatos</div>
+            </div>
+          </div>
+
+          <div class="recents-list">
+            <div class="recent-item" onclick="callHim()">
+              <div class="recent-avatar" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💕</div>
+              <div class="recent-info">
+                <div class="recent-name" style="color:var(--ios-blue)">Dembinski ❤️</div>
+                <div class="recent-sub">📞 Celular · hoje, agora</div>
+              </div>
+              <div class="recent-icon">ℹ️</div>
+            </div>
+            <div class="recent-item" onclick="showAlert('📞','Ligação perdida','Ele ligou só pra dizer que te ama. Liga de volta! 💕')">
+              <div class="recent-avatar" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💕</div>
+              <div class="recent-info">
+                <div class="recent-name" style="color:var(--ios-red)">Dembinski ❤️ (perdida)</div>
+                <div class="recent-sub">📞 Celular · ontem, 22:18</div>
+              </div>
+              <div class="recent-icon">ℹ️</div>
+            </div>
+            <div class="recent-item" onclick="showAlert('📞','Chamada','1 hora, 23 minutos e 47 segundos. Esse foi o tempo da nossa última ligação. Poderia ser pra sempre. 💕')">
+              <div class="recent-avatar" style="background:linear-gradient(135deg,#ff375f,#c2185b)">💕</div>
+              <div class="recent-info">
+                <div class="recent-name">Dembinski ❤️</div>
+                <div class="recent-sub">📞 1:23:47 · anteontem</div>
+              </div>
+              <div class="recent-icon">ℹ️</div>
+            </div>
+          </div>
+
+          <!-- Dialer -->
+          <div class="dialer">
+            <div class="dialer-display" id="dialDisplay"><span class="dialer-cursor">|</span></div>
+            <div class="dial-grid">
+              <button class="dial-btn" onclick="dialPress('1','')"><span class="dial-num">1</span></button>
+              <button class="dial-btn" onclick="dialPress('2','ABC')"><span class="dial-num">2</span><span class="dial-letters">ABC</span></button>
+              <button class="dial-btn" onclick="dialPress('3','DEF')"><span class="dial-num">3</span><span class="dial-letters">DEF</span></button>
+              <button class="dial-btn" onclick="dialPress('4','GHI')"><span class="dial-num">4</span><span class="dial-letters">GHI</span></button>
+              <button class="dial-btn" onclick="dialPress('5','JKL')"><span class="dial-num">5</span><span class="dial-letters">JKL</span></button>
+              <button class="dial-btn" onclick="dialPress('6','MNO')"><span class="dial-num">6</span><span class="dial-letters">MNO</span></button>
+              <button class="dial-btn" onclick="dialPress('7','PQRS')"><span class="dial-num">7</span><span class="dial-letters">PQRS</span></button>
+              <button class="dial-btn" onclick="dialPress('8','TUV')"><span class="dial-num">8</span><span class="dial-letters">TUV</span></button>
+              <button class="dial-btn" onclick="dialPress('9','WXYZ')"><span class="dial-num">9</span><span class="dial-letters">WXYZ</span></button>
+              <button class="dial-btn" onclick="dialPress('*','')"><span class="dial-num" style="font-size:2rem">*</span></button>
+              <button class="dial-btn" onclick="dialPress('0','+')"><span class="dial-num">0</span><span class="dial-letters">+</span></button>
+              <button class="dial-btn" onclick="dialPress('#','')"><span class="dial-num">#</span></button>
+            </div>
+            <div style="display:flex;justify-content:center;align-items:center;gap:40px;margin-top:16px;padding-bottom:30px">
+              <div style="width:44px"></div>
+              <button class="dial-call" onclick="callHim()">📞</button>
+              <button style="background:none;border:none;color:rgba(255,255,255,.7);font-size:1.5rem;cursor:pointer;width:44px" onclick="dialBackspace()">⌫</button>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('phoneApp')"></div>
+      </div>
+
+      <!-- ========== MUSIC APP ========== -->
+      <div class="app-page bg-music" id="musicApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime4">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:var(--pink)"></div></div></div>
+        </div>
+
+        <div style="overflow-y:auto;scrollbar-width:none;flex:1">
+          <div class="music-now-playing">
+            <div class="album-cover" id="albumCover">🎵</div>
+            <div class="track-name" id="trackName">Você É Minha</div>
+            <div class="track-artist" id="trackArtist">Dembinski ft. Carmen</div>
+            <div class="track-album" id="trackAlbumName">Playlist do Nosso Amor</div>
+
+            <div class="music-progress">
+              <div class="progress-bar" onclick="seekMusic(event)" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-dot" id="progressDot"></div>
+              </div>
+              <div class="progress-times">
+                <span id="timeNow">0:00</span>
+                <span id="timeTot">3:42</span>
+              </div>
+            </div>
+
+            <div class="music-controls" style="width:100%">
+              <button class="music-btn" onclick="prevTrack()">⏮</button>
+              <button class="music-btn" onclick="toggleShuffle()" id="shuffleBtn" style="font-size:1.1rem;opacity:.4">⇄</button>
+              <button class="music-btn play" id="playBtn" onclick="togglePlay()">▶</button>
+              <button class="music-btn" onclick="toggleRepeat()" id="repeatBtn" style="font-size:1.1rem;opacity:.4">↻</button>
+              <button class="music-btn" onclick="nextTrack()">⏭</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;width:100%;padding:0 4px;margin-top:8px">
+              <span style="color:rgba(255,255,255,.4);font-size:.9rem">🔈</span>
+              <div style="flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:2px">
+                <div style="width:70%;height:100%;background:rgba(255,255,255,.5);border-radius:2px"></div>
+              </div>
+              <span style="color:rgba(255,255,255,.4);font-size:.9rem">🔊</span>
+            </div>
+          </div>
+
+          <div class="music-queue">
+            <div class="queue-title">Próximas músicas · Nossa Playlist 💕</div>
+            <div id="queueList"></div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('musicApp')"></div>
+      </div>
+
+      <!-- ========== PHOTOS APP ========== -->
+      <div class="app-page bg-photos" id="photosApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime5">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div style="padding:60px 16px 0;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+          <span style="color:rgba(255,255,255,.4);font-size:.9rem">Selecionar</span>
+          <span style="color:white;font-size:1.1rem;font-weight:700">Fotos</span>
+          <span style="color:var(--ios-blue);font-size:1.4rem">+</span>
+        </div>
+        <div class="app-scroll">
+          <div class="photo-album-section">
+            <div class="pa-title">Álbuns</div>
+            <div class="album-grid">
+              <div class="album-card" onclick="showAlert('💕','Nós Dois','Todas as fotos nossas que guardo no coração — cada sorriso seu vale mais que qualquer imagem.')">
+                <div class="album-thumb" style="background:linear-gradient(135deg,#3d0020,#1a0010)">💑</div>
+                <div class="album-name">Nós Dois 💕</div>
+                <div class="album-count">∞ fotos</div>
+              </div>
+              <div class="album-card" onclick="showAlert('🌹','Momentos Especiais','18/11/2025 — o dia que começou a melhor história da minha vida.')">
+                <div class="album-thumb" style="background:linear-gradient(135deg,#2d0020,#1a000f)">🌹</div>
+                <div class="album-name">Momentos 🌹</div>
+                <div class="album-count">18 especiais</div>
+              </div>
+              <div class="album-card" onclick="showAlert('😄','Seus Sorrisos','Minha coleção favorita de toda vida. Cada foto sua sorrindo é um tesouro.')">
+                <div class="album-thumb" style="background:linear-gradient(135deg,#ffd700,#ff9f0a)">😊</div>
+                <div class="album-name">Seus Sorrisos 😊</div>
+                <div class="album-count">incontáveis</div>
+              </div>
+              <div class="album-card" onclick="showAlert('🌙','Nossas Noites','Conversas até tarde, estrelas e a sua companhia. Os melhores momentos.')">
+                <div class="album-thumb" style="background:linear-gradient(135deg,#0a0020,#1a0030)">🌙</div>
+                <div class="album-name">Nossas Noites 🌙</div>
+                <div class="album-count">sem conta</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-album-section" style="margin-top:20px">
+            <div class="pa-title">Recentes</div>
+          </div>
+          <div class="photos-grid">
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#3d0020,#1a0010)" onclick="showAlert('💕','Nossa primeira foto','O início de tudo. Guardo esta memória no lugar mais especial do meu coração.')">💕</div>
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#2d1000,#1a0800)" onclick="showAlert('🌹','Você','Linda. Simplesmente linda.')">🌹</div>
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#0a2040,#001020)" onclick="showAlert('✨','Momento mágico','Esse dia foi perfeito porque você estava nele.')">✨</div>
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#1a0040,#0a0020)" onclick="showAlert('💫','Sorrindo','Você sorrindo deveria ser patrimônio mundial.')">💫</div>
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#002020,#001010)" onclick="showAlert('💙','Olhos','Fico me perdendo nos seus olhos.')">💙</div>
+            <div class="photo-thumb" style="background:linear-gradient(135deg,#200030,#100020)" onclick="showAlert('🌙','Boa noite','Você dormindo parece uma pintura. Juro.')">🌙</div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('photosApp')"></div>
+      </div>
+
+      <!-- ========== SETTINGS APP ========== -->
+      <div class="app-page bg-settings" id="settingsApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime6">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div style="padding:60px 0 0;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:8px;flex-shrink:0">
+          <div style="padding:0 16px 12px;display:flex;justify-content:space-between;align-items:center">
+            <span style="color:white;font-size:1.3rem;font-weight:700">Configurações</span>
+          </div>
+          <div style="margin:0 16px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.35);font-size:.88rem">
+            🔍 Buscar
+          </div>
+        </div>
+        <div class="app-scroll" style="padding-top:16px">
+          <div class="settings-profile" onclick="showAlert('💕','Carmen Vitória','Apple ID: carmen@nossoamor.love | Plano: Amor Infinito Pro ❤️')">
+            <div class="settings-avatar">💝</div>
+            <div>
+              <div class="settings-name">Carmen Vitória Borges</div>
+              <div class="settings-email">carmen@nossoamor.love</div>
+            </div>
+            <div style="color:rgba(255,255,255,.25);font-size:.8rem">›</div>
+          </div>
+
+          <div class="settings-section">
+            <div class="ss-label">Modo Amor</div>
+            <div class="ss-list">
+              <div class="ss-row" onclick="toggleSetting(this)">
+                <div class="ss-icon" style="background:#ff375f">✈️</div>
+                <div><div class="ss-text">Modo Avião</div></div>
+                <div class="toggle-wrap off" id="t1"><div class="toggle-knob"></div></div>
+              </div>
+              <div class="ss-row" onclick="toggleSetting(this)">
+                <div class="ss-icon" style="background:#0a84ff">📶</div>
+                <div><div class="ss-text">Wi-Fi Amor</div><div class="ss-sub">Conectado em: CoraçãoDoDemin...</div></div>
+                <div style="color:rgba(255,255,255,.35);font-size:.85rem">›</div>
+              </div>
+              <div class="ss-row">
+                <div class="ss-icon" style="background:#2c2c2e">🔷</div>
+                <div><div class="ss-text">Bluetooth</div><div class="ss-sub">Coração ligado</div></div>
+                <div class="toggle-wrap on" id="t2" onclick="toggleSetting(this)"><div class="toggle-knob"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="ss-label">Relacionamento</div>
+            <div class="ss-list">
+              <div class="ss-row" onclick="showAlert('🔔','Notificações','Você recebe notificações de amor 24/7. Não tem como desativar. 💕')">
+                <div class="ss-icon" style="background:#ff3b30">🔔</div>
+                <div><div class="ss-text">Notificações de Amor</div></div>
+                <div class="ss-arrow">›</div>
+              </div>
+              <div class="ss-row" onclick="showAlert('🌙','Modo Noturno','Ativado automaticamente quando você dorme. Manda energia de saudade. 🌙')">
+                <div class="ss-icon" style="background:#636366">🌙</div>
+                <div><div class="ss-text">Modo Noturno</div><div class="ss-sub">Ativado das 22h às 8h</div></div>
+                <div class="ss-arrow">›</div>
+              </div>
+              <div class="ss-row" onclick="showAlert('❤️','Nível de Amor','Medido em: Infinito. Não há escala suficiente para quantificar o quanto te amo.')">
+                <div class="ss-icon" style="background:#ff375f">❤️</div>
+                <div><div class="ss-text">Nível de Amor</div><div class="ss-sub">Infinito · Atualizado agora</div></div>
+                <div class="ss-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="ss-label">Sobre Nós</div>
+            <div class="ss-list">
+              <div class="ss-row" onclick="showAlert('📅','Data de início','18 de Novembro de 2025 — o melhor dia da minha vida.')">
+                <div class="ss-icon" style="background:#ff9f0a">📅</div>
+                <div><div class="ss-text">Início do relacionamento</div><div class="ss-sub">18 de novembro de 2025</div></div>
+              </div>
+              <div class="ss-row" onclick="showAlert('💫','Versão','Versão: Amor 1.0 · Build: perfeita · Última atualização: todo dia.')">
+                <div class="ss-icon" style="background:#5ac8fa">ℹ️</div>
+                <div><div class="ss-text">Versão do Amor</div><div class="ss-sub">18.11.2025 · Build ∞</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('settingsApp')"></div>
+      </div>
+
+      <!-- ========== HEALTH APP ========== -->
+      <div class="app-page bg-health" id="healthApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime7">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:var(--pink)"></div></div></div>
+        </div>
+        <div style="padding:60px 0 0;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px">
+          <div style="padding:0 16px 14px;display:flex;justify-content:space-between;align-items:flex-end">
+            <div>
+              <div style="color:rgba(255,255,255,.5);font-size:.82rem">Olá, Carmen 💕</div>
+              <div style="color:white;font-size:1.3rem;font-weight:700">Resumo de Hoje</div>
+            </div>
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--rose));display:flex;align-items:center;justify-content:center;font-size:1.3rem">💝</div>
+          </div>
+        </div>
+        <div class="app-scroll" style="padding-top:16px">
+          <div class="health-summary">
+            <div class="hs-title">🏃‍♀️ Atividade do Coração</div>
+            <div class="hs-rings">
+              <div style="text-align:center">
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,55,95,.2)" stroke-width="8"/>
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="#ff375f" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="50" stroke-linecap="round"/>
+                </svg>
+                <div style="color:var(--pink);font-size:.72rem;margin-top:4px">Amor</div>
+              </div>
+              <div style="flex:1;padding-left:8px">
+                <div style="color:white;font-size:.9rem;line-height:1.8;font-family:'Crimson Pro',serif;font-style:italic">
+                  "Seu coração está 100% saudável — cheio de amor, risadas e momentos bons."
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hs-stats">
+            <div class="hs-stat" onclick="showAlert('❤️','Batimentos','Seu coração acelera 42% a mais quando você pensa nele. Comprovado cientificamente pela gente.')">
+              <span class="hs-stat-icon">❤️</span>
+              <div class="hs-stat-val">98 bpm</div>
+              <div class="hs-stat-lbl">Batimentos (pensando nele)</div>
+            </div>
+            <div class="hs-stat" onclick="showAlert('😊','Felicidade','Níveis de felicidade 340% acima da média desde 18/11/2025.')">
+              <span class="hs-stat-icon">😊</span>
+              <div class="hs-stat-val">340%</div>
+              <div class="hs-stat-lbl">Felicidade</div>
+            </div>
+            <div class="hs-stat" onclick="showAlert('💤','Sonhos','Você sonha com ele em média 3x por semana. Isso é amor.')">
+              <span class="hs-stat-icon">💤</span>
+              <div class="hs-stat-val">3x</div>
+              <div class="hs-stat-lbl">Sonhos com ele/semana</div>
+            </div>
+            <div class="hs-stat" onclick="showAlert('🌸','Sorrisos','Você sorrindo é a coisa mais bonita do mundo. Faz isso sempre, tá?')">
+              <span class="hs-stat-icon">🌸</span>
+              <div class="hs-stat-val">∞</div>
+              <div class="hs-stat-lbl">Sorrisos lindos</div>
+            </div>
+          </div>
+
+          <div style="margin:0 16px;background:rgba(255,55,95,.08);border:1px solid rgba(255,55,95,.2);border-radius:18px;padding:18px;margin-top:4px">
+            <div style="font-family:'Dancing Script',cursive;color:var(--blush);font-size:1.1rem;margin-bottom:8px">💊 Receita do Dia</div>
+            <div style="color:rgba(255,255,255,.7);font-family:'Crimson Pro',serif;font-style:italic;font-size:.92rem;line-height:1.6">
+              • 1 mensagem de bom dia do Dembinski<br>
+              • 2 abraços apertados<br>
+              • Risadas sem conta<br>
+              • 1 bilhete romântico<br>
+              • Doses ilimitadas de amor<br>
+              <span style="color:rgba(255,255,255,.4);font-size:.78rem;font-style:normal">Tomar diariamente. Sem contraindicações. ❤️</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('healthApp')"></div>
+      </div>
+
+      <!-- ========== WEATHER APP ========== -->
+      <div class="app-page bg-weather" id="weatherApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime8">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:white"></div></div></div>
+        </div>
+        <div class="app-scroll">
+          <div class="weather-hero">
+            <div class="weather-city">Meu Coração, Brasil</div>
+            <div style="font-size:5rem;margin:8px 0;filter:drop-shadow(0 0 20px rgba(255,215,0,.4))">☀️</div>
+            <div class="weather-temp">∞°</div>
+            <div class="weather-desc">Ensolarado · Chuva de Amor</div>
+            <div class="weather-range">Máx: te amo muito · Mín: te amo demais</div>
+          </div>
+
+          <div class="weather-hourly" style="margin-top:20px">
+            <div class="wh-title">Previsão por hora · Amor</div>
+            <div class="wh-row">
+              <div class="wh-item"><div class="wh-time">Agora</div><div class="wh-icon">☀️</div><div class="wh-temp">∞°</div></div>
+              <div class="wh-item"><div class="wh-time">12h</div><div class="wh-icon">💕</div><div class="wh-temp">∞°</div></div>
+              <div class="wh-item"><div class="wh-time">15h</div><div class="wh-icon">🌸</div><div class="wh-temp">∞°</div></div>
+              <div class="wh-item"><div class="wh-time">18h</div><div class="wh-icon">🌅</div><div class="wh-temp">∞°</div></div>
+              <div class="wh-item"><div class="wh-time">21h</div><div class="wh-icon">🌙</div><div class="wh-temp">∞°</div></div>
+              <div class="wh-item"><div class="wh-time">00h</div><div class="wh-icon">⭐</div><div class="wh-temp">∞°</div></div>
+            </div>
+          </div>
+
+          <div class="weather-romantic">
+            <div class="wr-title">💕 Previsão Romântica</div>
+            <div class="wr-text">
+              Para hoje: tempo aberto, com vento suave de saudade e precipitação de beijos à tarde.
+              À noite, espera-se estrelas brilhando mais forte que o normal — fenômeno conhecido como
+              "efeito Carmen". Temperatura do coração: permanentemente elevada.
+            </div>
+          </div>
+
+          <div style="margin:14px 16px;background:rgba(255,255,255,.08);border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.1)">
+            <div style="color:rgba(255,255,255,.5);font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px">Próximos 7 dias</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="color:white;font-size:.88rem;width:60px">Hoje</span>
+                <span>☀️</span>
+                <span style="color:rgba(255,255,255,.5);font-size:.82rem">∞° / ∞°</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="color:rgba(255,255,255,.7);font-size:.88rem;width:60px">Amanhã</span>
+                <span>💕</span>
+                <span style="color:rgba(255,255,255,.5);font-size:.82rem">∞° / ∞°</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="color:rgba(255,255,255,.7);font-size:.88rem;width:60px">Qua</span>
+                <span>🌹</span>
+                <span style="color:rgba(255,255,255,.5);font-size:.82rem">∞° / ∞°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('weatherApp')"></div>
+      </div>
+
+      <!-- ========== CALENDAR APP ========== -->
+      <div class="app-page bg-calendar" id="calendarApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime9">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div class="cal-header">
+          <button class="cal-nav">‹</button>
+          <div><span class="cal-month" id="calMonthName">Novembro</span> <span class="cal-year" id="calYearNum">2025</span></div>
+          <button class="cal-nav">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">D</div><div class="cal-weekday">S</div><div class="cal-weekday">T</div>
+          <div class="cal-weekday">Q</div><div class="cal-weekday">Q</div><div class="cal-weekday">S</div>
+          <div class="cal-weekday">S</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="divider" style="margin-top:8px"></div>
+        <div class="cal-events app-scroll">
+          <div class="cal-events-title">Datas Especiais ❤️</div>
+          <div class="cal-event" onclick="showAlert('❤️','18 Nov — Aniversário','O dia que nossa história começou. Cada 18 do mês é um motivo para comemorar o que temos. 💕')">
+            <div class="ce-time">18 de Novembro</div>
+            <div class="ce-title">💕 Início do nosso amor</div>
+            <div class="ce-note">O dia mais especial 🌹</div>
+          </div>
+          <div class="cal-event" onclick="showAlert('💘','12 de Junho','Dia dos Namorados — o dia mais gostoso para te mimar ainda mais. Já estou planejando tudo. 💘')">
+            <div class="ce-time">12 de Junho</div>
+            <div class="ce-title">💘 Dia dos Namorados</div>
+            <div class="ce-note">Um dia para te mimar ainda mais</div>
+          </div>
+          <div class="cal-event" onclick="showAlert('🎂','Seu aniversário','O dia em que a vida ganhou mais sentido — o dia que você nasceu. Vou fazer questão de ser o primeiro a te parabenizar. 🎂')">
+            <div class="ce-time">Seu aniversário 🎂</div>
+            <div class="ce-title">🎉 O dia que você chegou</div>
+            <div class="ce-note">Celebrar você é meu hobby favorito</div>
+          </div>
+          <div class="cal-event" onclick="showAlert('⭐','Todo dia','Cada dia com você é data especial. Não precisa de calendário para isso. 💕')">
+            <div class="ce-time">Todo. Santo. Dia.</div>
+            <div class="ce-title">⭐ Ser seu namorado</div>
+            <div class="ce-note">Meu evento favorito de todos</div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('calendarApp')"></div>
+      </div>
+
+      <!-- ========== NOTES APP ========== -->
+      <div class="app-page bg-notes" id="notesApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime10">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div style="padding:60px 0 0;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px;flex-shrink:0">
+          <div style="padding:0 16px 12px;display:flex;justify-content:space-between">
+            <span style="color:rgba(255,255,255,.4)">Pastas</span>
+            <span style="color:white;font-size:1.1rem;font-weight:700">Notas</span>
+            <span style="color:var(--ios-blue)">✏️</span>
+          </div>
+        </div>
+        <div class="notes-list app-scroll">
+          <div class="note-card" style="background:#3a3a1a;border:1px solid rgba(255,214,10,.15)" onclick="showAlert('📝','Lista de amor','Tudo que amo em você: teu sorriso, tua voz, teu jeito, tua gargalhada, teus olhos, tua presença, tua ausência que causa saudade, teu tudo. ❤️')">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--ios-yellow)"></div>
+            <div class="nc-date">Hoje · Notas de Amor</div>
+            <div class="nc-title">💛 Coisas que amo em você</div>
+            <div class="nc-preview">Teu sorriso, tua voz, teu jeito, tua gargalhada, seus olhos...</div>
+          </div>
+          <div class="note-card" style="background:#1a1a3a;border:1px solid rgba(10,132,255,.15)" onclick="showAlert('💙','Promessas','Prometo estar aqui. Prometo te ouvir. Prometo te fazer rir. Prometo nunca parar de te surpreender. Prometo amar você com tudo que tenho.')">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--ios-blue)"></div>
+            <div class="nc-date">Ontem · Promessas</div>
+            <div class="nc-title">💙 Promessas para você</div>
+            <div class="nc-preview">Prometo estar aqui. Prometo te ouvir. Prometo te fazer rir...</div>
+          </div>
+          <div class="note-card" style="background:#2a1a1a;border:1px solid rgba(255,55,95,.15)" onclick="showAlert('❤️','Carta','Carmen, você é a história mais bonita que a vida me deu. Cada capítulo com você vale mais que todos os livros do mundo. Obrigado por existir.')">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--pink)"></div>
+            <div class="nc-date">18 Nov · Carta</div>
+            <div class="nc-title">❤️ Carta para Carmen</div>
+            <div class="nc-preview">Carmen, você é a história mais bonita que a vida me deu...</div>
+          </div>
+          <div class="note-card" style="background:#1a2a1a;border:1px solid rgba(48,209,88,.15)" onclick="showAlert('🌱','Sonhos','Sonhos que quero realizar com você: viajar juntos, assistir o pôr do sol na praia, criar memórias que duram para sempre.')">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--ios-green)"></div>
+            <div class="nc-date">Semana passada</div>
+            <div class="nc-title">🌱 Nossos sonhos juntos</div>
+            <div class="nc-preview">Viajar juntos, ver o pôr do sol, criar memórias...</div>
+          </div>
+          <div class="note-card" style="background:#2a1a2a;border:1px solid rgba(191,90,242,.15)" onclick="showAlert('💜','Segredos','Só pra você: quando você ri de um jeito especial, eu paro de respirar por um segundo. É automático. E eu acho lindo.')">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--ios-purple)"></div>
+            <div class="nc-date">Segredo 🤫</div>
+            <div class="nc-title">💜 Coisas que nunca te disse</div>
+            <div class="nc-preview">Quando você ri de um jeito especial, eu paro de respirar...</div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('notesApp')"></div>
+      </div>
+
+      <!-- ========== MAPS APP ========== -->
+      <div class="app-page bg-maps" id="mapsApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime11">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:var(--ios-green)"></div></div></div>
+        </div>
+        <div style="padding:60px 16px 0;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px;flex-shrink:0">
+          <div style="font-size:1.1rem;font-weight:700;color:white;margin-bottom:12px">Mapas do Amor</div>
+          <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.4);font-size:.88rem;margin-bottom:14px">
+            🔍 Buscar destino
+          </div>
+        </div>
+        <div class="app-scroll" style="padding-top:8px">
+          <div class="map-fake">
+            <div class="map-grid">
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#grid)"/>
+                <path d="M 0 130 Q 100 100 200 130 Q 300 160 393 130" stroke="rgba(255,255,255,0.08)" stroke-width="20" fill="none"/>
+                <path d="M 50 0 L 50 260" stroke="rgba(255,255,255,0.06)" stroke-width="15" fill="none"/>
+                <path d="M 200 0 L 200 260" stroke="rgba(255,255,255,0.06)" stroke-width="10" fill="none"/>
+                <path d="M 300 0 L 300 260" stroke="rgba(255,255,255,0.04)" stroke-width="8" fill="none"/>
+              </svg>
+            </div>
+            <div class="map-pin" style="top:40%;left:45%">📍</div>
+            <div class="map-pin" style="top:25%;left:20%;font-size:1.5rem;animation-delay:.5s">🏠</div>
+            <div class="map-pin" style="top:55%;right:15%;font-size:1.5rem;animation-delay:1s">❤️</div>
+            <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:10px;font-size:.72rem;color:rgba(255,255,255,.7)">© Mapa do Amor</div>
+          </div>
+
+          <div class="map-places">
+            <div class="map-place" onclick="showAlert('📍','Onde nos conhecemos','O lugar mais importante do mapa. O ponto de partida da nossa história. Merecia uma placa com nosso nome.')">
+              <div class="mp-icon" style="background:rgba(255,55,95,.2)">📍</div>
+              <div class="mp-info">
+                <div class="mp-name">Onde nos conhecemos</div>
+                <div class="mp-desc">O lugar mais especial do mapa</div>
+              </div>
+              <div class="mp-dist">♥</div>
+            </div>
+            <div class="map-place" onclick="showAlert('🏠','Lar','Onde quer que você esteja, é meu lar. Não é um endereço — é a sua presença.')">
+              <div class="mp-icon" style="background:rgba(10,132,255,.2)">🏠</div>
+              <div class="mp-info">
+                <div class="mp-name">Onde você está</div>
+                <div class="mp-desc">Meu lar favorito</div>
+              </div>
+              <div class="mp-dist" style="color:var(--ios-green)">• Aqui</div>
+            </div>
+            <div class="map-place" onclick="showAlert('🌅','Nosso destino','Ainda temos tantos lugares para conhecer juntos. O mundo inteiro esperando por nós. 🌍💕')">
+              <div class="mp-icon" style="background:rgba(255,159,10,.2)">🌅</div>
+              <div class="mp-info">
+                <div class="mp-name">Próxima aventura</div>
+                <div class="mp-desc">A decidir juntos 💕</div>
+              </div>
+              <div class="mp-dist">›</div>
+            </div>
+            <div class="map-place" onclick="showAlert('💕','Distância','Não importa a distância física — nossos corações já moram no mesmo lugar.')">
+              <div class="mp-icon" style="background:rgba(255,55,95,.2)">💕</div>
+              <div class="mp-info">
+                <div class="mp-name">Distância entre nós</div>
+                <div class="mp-desc">0km — sempre perto do coração</div>
+              </div>
+              <div class="mp-dist" style="color:var(--pink)">∞</div>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('mapsApp')"></div>
+      </div>
+
+      <!-- ========== CAMERA APP ========== -->
+      <div class="app-page bg-camera" id="cameraApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime12">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill"></div></div></div>
+        </div>
+        <div class="camera-viewfinder">
+          <div class="cv-overlay"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+            <div class="cv-focus">
+              <div class="cv-focus-corner"></div>
+              <div class="cv-focus-corner"></div>
+              <div class="cv-focus-corner"></div>
+              <div class="cv-focus-corner"></div>
+              <div class="cv-heart">💕</div>
+            </div>
+            <div style="color:rgba(255,215,0,.6);font-size:.75rem;letter-spacing:1px">FOCO: VOCÊ ❤️</div>
+          </div>
+
+          <!-- Filters -->
+          <div style="position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,55,95,.3);border:1px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer" onclick="showAlert('💕','Filtro Amor','Filtro ativado: tudo fica mais bonito quando você está no quadro.')">💕</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,215,0,.2);border:1px solid gold;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer" onclick="showAlert('✨','Filtro Mágico','Esse filtro detecta automaticamente a beleza — só dispara quando você está na foto.')">✨</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(191,90,242,.2);border:1px solid var(--ios-purple);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer" onclick="showAlert('🌸','Filtro Floral','Para alguém que floresce todo ambiente que entra. 🌸')">🌸</div>
+          </div>
+        </div>
+
+        <div class="camera-modes">
+          <div class="cam-mode">VÍDEO</div>
+          <div class="cam-mode">FOTO</div>
+          <div class="cam-mode active">AMOR</div>
+          <div class="cam-mode">SELFIE</div>
+        </div>
+
+        <div class="camera-controls">
+          <div class="cam-ctrl-btn" onclick="showAlert('🖼️','Última foto','A última foto tirada foi sua. Como sempre.')">🖼️</div>
+          <div class="cam-shutter" onclick="showAlert('📸','Clique!','📸 *Click* — mais uma foto linda de você registrada no coração. 💕')">
+            <div class="cam-shutter-inner"></div>
+          </div>
+          <div class="cam-ctrl-btn" onclick="showAlert('🔄','Câmera frontal','Selfie mode: ativado para a pessoa mais linda do mundo.')">🔄</div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('cameraApp')"></div>
+      </div>
+
+      <!-- ========== FACETIME APP ========== -->
+      <div class="app-page bg-facetime" id="facetimeApp">
+        <div class="status-bar dark">
+          <span class="st-time" id="appTime13">--:--</span>
+          <div class="st-icons"><div class="battery"><div class="battery-fill" style="background:var(--ios-green)"></div></div></div>
+        </div>
+        <div class="app-scroll">
+          <div class="ft-hero">
+            <div class="ft-avatar">💕</div>
+            <div class="ft-name">Dembinski ❤️</div>
+            <div class="ft-status">disponível · online agora</div>
+
+            <div class="ft-actions">
+              <div class="ft-btn" onclick="showAlert('📹','FaceTime vídeo','Imagina ver sua carinha agora na tela? Seria o ponto alto do meu dia. Literalmente. 📹💕')">
+                <div class="ft-btn-circle" style="background:var(--ios-green)">📹</div>
+                <div class="ft-btn-label">Vídeo</div>
+              </div>
+              <div class="ft-btn" onclick="callHim()">
+                <div class="ft-btn-circle" style="background:var(--ios-green)">📞</div>
+                <div class="ft-btn-label">Áudio</div>
+              </div>
+              <div class="ft-btn" onclick="showAlert('💬','Mensagem','Qualquer mensagem sua é a melhor notificação do dia.')">
+                <div class="ft-btn-circle" style="background:rgba(255,255,255,.1)">💬</div>
+                <div class="ft-btn-label">Mensagem</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ft-msg">
+            <p>
+              "Sabe o que é melhor que te ver pela câmera? Te ver pessoalmente.
+              Mas enquanto isso não acontece, esse botão de vídeo é meu mais usado. 📹💕"
+            </p>
+          </div>
+
+          <div style="margin:20px 16px;background:rgba(255,255,255,.05);border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.08)">
+            <div style="color:rgba(255,255,255,.4);font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px">Recentes</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="showAlert('📹','Última chamada','1h 12min de ligação. O tempo passa rápido demais quando é com você.')">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff375f,#c2185b);display:flex;align-items:center;justify-content:center;font-size:1.2rem">💕</div>
+                <div style="flex:1">
+                  <div style="color:white;font-size:.9rem;font-weight:500">Dembinski ❤️</div>
+                  <div style="color:var(--ios-green);font-size:.75rem">📹 Vídeo · 1h 12min · ontem</div>
+                </div>
+                <span style="color:var(--ios-blue);font-size:.85rem">📹</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="showAlert('📞','Chamada','Você riu tanto nessa ligação que eu fiquei feliz o dia todo.')">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff375f,#c2185b);display:flex;align-items:center;justify-content:center;font-size:1.2rem">💕</div>
+                <div style="flex:1">
+                  <div style="color:white;font-size:.9rem;font-weight:500">Dembinski ❤️</div>
+                  <div style="color:rgba(255,255,255,.4);font-size:.75rem">📞 Áudio · 2h 04min · semana passada</div>
+                </div>
+                <span style="color:var(--ios-blue);font-size:.85rem">📞</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator" onclick="closeApp('facetimeApp')"></div>
+      </div>
+
+      <!-- ========== GLOBAL iOS ALERT ========== -->
+      <div class="ios-alert" id="globalAlert">
+        <div class="alert-box">
+          <span class="alert-icon" id="alertIcon">💕</span>
+          <div class="alert-title" id="alertTitle">Mensagem</div>
+          <div class="alert-msg" id="alertMsg">...</div>
+          <div class="alert-actions">
+            <button class="alert-btn" onclick="closeAlert()">Cancelar</button>
+            <button class="alert-btn primary" onclick="closeAlert()">OK ❤️</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- screen-glass -->
+  </div><!-- iphone -->
+</div><!-- phone-wrap -->
+
+<script src="script.js"></script>
+</body>
+</html>
